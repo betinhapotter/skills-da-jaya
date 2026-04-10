@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self.md — Design System Pessoal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f2eb;
+    --bg2: #edeae1;
+    --bg3: #e4e0d6;
+    --border: rgba(0,0,0,0.1);
+    --border-hover: rgba(0,0,0,0.2);
+    --text: #1a1a16;
+    --text-muted: #3d3b34;
+    --text-dim: #9a9890;
+    --accent: #8b6914;
+    --accent-dim: rgba(139,105,20,0.10);
+    --accent-glow: rgba(139,105,20,0.07);
+    --green: #2d5c3a;
+    --green-text: #2d5c3a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* HEADER */
+  .site-header {
+    padding: 4rem 0 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .site-header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .site-header h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .site-header .description {
+    max-width: 520px;
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .meta-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .meta-value {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  /* INTRO CONCEPT */
+  .concept {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 1.5rem;
+  }
+
+  .concept-card {
+    background: var(--bg2);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .concept-card .c-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+
+  .concept-card .c-value {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .concept-card .c-value strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* STRUCTURE PREVIEW */
+  .structure {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .struct-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .struct-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+    transition: background 0.15s;
+    cursor: default;
+  }
+
+  .struct-item:last-child { border-bottom: none; }
+  .struct-item:hover { background: var(--bg3); }
+
+  .struct-num {
+    font-size: 12px;
+    color: var(--text-dim);
+    min-width: 28px;
+    font-style: italic;
+  }
+
+  .struct-name {
+    font-size: 15px;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .struct-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    text-align: right;
+  }
+
+  /* LAYERS */
+  .layers-section {
+    padding: 3rem 0;
+  }
+
+  .layer-block {
+    margin-bottom: 1px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .layer-block:hover {
+    border-color: var(--border-hover);
+  }
+
+  .layer-block.open {
+    border-color: rgba(201,169,110,0.2);
+  }
+
+  .layer-toggle {
+    width: 100%;
+    background: var(--bg2);
+    border: none;
+    cursor: pointer;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    transition: background 0.15s;
+  }
+
+  .layer-toggle:hover { background: var(--bg3); }
+  .layer-block.open .layer-toggle { background: var(--accent-glow); }
+
+  .layer-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-dim);
+    min-width: 2.5rem;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+
+  .layer-block.open .layer-num { color: var(--accent); }
+
+  .layer-info { flex: 1; }
+
+  .layer-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+
+  .layer-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .layer-icon {
+    font-size: 12px;
+    color: var(--text-dim);
+    transition: transform 0.25s, color 0.2s;
+    padding-left: 0.5rem;
+  }
+
+  .layer-block.open .layer-icon {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  .layer-body {
+    display: none;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+
+  .layer-block.open .layer-body { display: block; }
+
+  .question-item {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0.9rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s;
+  }
+
+  .question-item:last-child { border-bottom: none; }
+  .question-item:hover { background: var(--bg2); }
+
+  .q-index {
+    font-size: 12px;
+    color: var(--text-dim);
+    min-width: 24px;
+    padding-top: 3px;
+    font-style: italic;
+  }
+
+  .q-text {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  /* HOW TO USE */
+  .howto {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .howto-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .howto-step {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+  }
+
+  .howto-step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+    min-width: 2rem;
+    line-height: 1.2;
+  }
+
+  .step-text {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    padding-top: 2px;
+  }
+
+  .step-text strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    padding: 2rem 0 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--accent);
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* EXPAND ALL */
+  .controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+  }
+
+  .btn-expand {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 5px 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.15s;
+  }
+
+  .btn-expand:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--accent);
+    width: 0%;
+    z-index: 100;
+    transition: width 0.1s;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .concept-grid { grid-template-columns: 1fr; }
+    .site-header h1 { font-size: 2.4rem; }
+    .meta-row { gap: 1.5rem; }
+    .layer-toggle { padding: 0.875rem 1rem; }
+    .layer-body .question-item { padding: 0.875rem 1rem; }
+  }
+
+  /* ANIMATE IN */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .site-header, .concept, .structure, .controls, .layer-block, .howto, .site-footer {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .layer-block:nth-child(1) { animation-delay: 0.05s; }
+  .layer-block:nth-child(2) { animation-delay: 0.10s; }
+  .layer-block:nth-child(3) { animation-delay: 0.15s; }
+  .layer-block:nth-child(4) { animation-delay: 0.20s; }
+  .layer-block:nth-child(5) { animation-delay: 0.25s; }
+  .layer-block:nth-child(6) { animation-delay: 0.30s; }
+  .layer-block:nth-child(7) { animation-delay: 0.35s; }
+  .layer-block:nth-child(8) { animation-delay: 0.40s; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="tag">Design System Pessoal</div>
+    <h1>Self<em>.md</em></h1>
+    <p class="description">
+      Um repositório de artefatos sobre você — não um perfil estático, mas um sistema vivo de identidade que qualquer IA pode usar para te servir de verdade.
+    </p>
+    <div class="meta-row">
+      <div class="meta-item">
+        <span class="meta-label">Versão</span>
+        <span class="meta-value">1.0.0</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Camadas</span>
+        <span class="meta-value">08</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Perguntas</span>
+        <span class="meta-value">40</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Formato de saída</span>
+        <span class="meta-value">Self.md</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONCEPT -->
+  <section class="concept">
+    <p class="section-label">// conceito</p>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="c-label">O problema</div>
+        <div class="c-value">Todo sistema de IA começa do zero. Você explica quem é, o que quer, como pensa — repetidamente. Cada conversa perde contexto.</div>
+      </div>
+      <div class="concept-card">
+        <div class="c-label">A solução</div>
+        <div class="c-value">Um <strong>arquivo de contexto rico</strong> gerado a partir de 40 perguntas profundas. Coloca no início de qualquer conversa — a IA sabe exatamente com quem está falando.</div>
+      </div>
+      <div class="concept-card">
+        <div class="c-label">O processo</div>
+        <div class="c-value">Responda as perguntas no seu ritmo, em qualquer ordem, com qualquer nível de detalhe. A IA consolida e estrutura o <strong>Self.md</strong> pra você.</div>
+      </div>
+      <div class="concept-card">
+        <div class="c-label">O resultado</div>
+        <div class="c-value">Um artefato <strong>vivo e versionado</strong> — design tokens de identidade, arquitetura cognitiva, objetivos, restrições e interface preferida com IA.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUCTURE -->
+  <section class="structure">
+    <p class="section-label">// estrutura do Self.md</p>
+    <ul class="struct-list">
+      <li class="struct-item"><span class="struct-num">01</span><span class="struct-name">## Identity Tokens</span><span class="struct-sub">quem você é, em estado puro</span></li>
+      <li class="struct-item"><span class="struct-num">02</span><span class="struct-name">## Cognitive Architecture</span><span class="struct-sub">como você pensa e decide</span></li>
+      <li class="struct-item"><span class="struct-num">03</span><span class="struct-name">## Objectives &amp; Vision</span><span class="struct-sub">para onde, com qual energia</span></li>
+      <li class="struct-item"><span class="struct-num">04</span><span class="struct-name">## Operating System</span><span class="struct-sub">rotinas, ferramentas, padrões</span></li>
+      <li class="struct-item"><span class="struct-num">05</span><span class="struct-name">## Constraints &amp; Blockers</span><span class="struct-sub">o que freia, o que sabota</span></li>
+      <li class="struct-item"><span class="struct-num">06</span><span class="struct-name">## Relational Field</span><span class="struct-sub">quem compõe seu sistema</span></li>
+      <li class="struct-item"><span class="struct-num">07</span><span class="struct-name">## Somatic Layer</span><span class="struct-sub">o que o corpo sabe</span></li>
+      <li class="struct-item"><span class="struct-num">08</span><span class="struct-name">## AI Interface</span><span class="struct-sub">como me usar sem desperdiçar</span></li>
+      <li class="struct-item"><span class="struct-num">—</span><span class="struct-name">## Living Changelog</span><span class="struct-sub">o que mudou e quando</span></li>
+    </ul>
+  </section>
+
+  <!-- LAYERS -->
+  <section class="layers-section">
+    <p class="section-label">// as 40 perguntas</p>
+
+    <div class="controls">
+      <button class="btn-expand" id="toggleAll">expandir todas</button>
+    </div>
+
+    <div id="layers">
+
+      <div class="layer-block" id="layer-1">
+        <button class="layer-toggle" onclick="toggle(1)">
+          <span class="layer-num">1</span>
+          <div class="layer-info">
+            <div class="layer-name">Identidade operacional</div>
+            <div class="layer-sub">O que você faz, como faz, onde atua · 5 perguntas</div>
+          </div>
+          <span class="layer-icon">▼</span>
+        </button>
+        <div class="layer-body">
+          <div class="question-item"><span class="q-index">01</span><span class="q-text">Quais são seus 3 papéis principais hoje — e como eles coexistem ou tensionam entre si?</span></div>
+          <div class="question-item"><span class="q-index">02</span><span class="q-text">Qual é sua rotina-tipo em dia de alta performance? E em dia de baixa?</span></div>
+          <div class="question-item"><span class="q-index">03</span><span class="q-text">Quais ferramentas ou sistemas você usa diariamente e não abre mão?</span></div>
+          <div class="question-item"><span class="q-index">04</span><span class="q-text">Como você toma decisões rápidas? Há um processo mental recorrente?</span></div>
+          <div class="question-item"><span class="q-index">05</span><span class="q-text">Qual é a sua relação com prazo? Você entrega no susto, planeja com folga, ou tem outro padrão?</span></div>
+        </div>
+      </div>
+
+      <div class="layer-block" id="layer-2">
+        <button class="layer-toggle" onclick="toggle(2)">
+          <span class="layer-num">2</span>
+          <div class="layer-info">
+            <div class="layer-name">Arquitetura mental</div>
+            <div class="layer-sub">Como você pensa, aprende e processa · 5 perguntas</div>
+          </div>
+          <span class="layer-icon">▼</span>
+        </button>
+        <div class="layer-body">
+          <div class="question-item"><span class="q-index">06</span><span class="q-text">Qual é seu estilo de aprendizado dominante? (Leitura, áudio, conversa, experimentação, escrita?)</span></div>
+          <div class="question-item"><span class="q-index">07</span><span class="q-text">O que mais te paralisa: excesso de opções, falta de clareza, medo de errar, ou falta de energia?</span></div>
+          <div class="question-item"><span class="q-index">08</span><span class="q-text">Quando você está no ápice da sua genialidade, o que está acontecendo no ambiente ao redor?</span></div>
+          <div class="question-item"><span class="q-index">09</span><span class="q-text">Qual é a pergunta que você se faz com mais frequência e ainda não tem resposta clara?</span></div>
+          <div class="question-item"><span class="q-index">10</span><span class="q-text">Quais são os seus 3 padrões de sabotagem favoritos?</span></div>
+        </div>
+      </div>
+
+      <div class="layer-block" id="layer-3">
+        <button class="layer-toggle" onclick="toggle(3)">
+          <span class="layer-num">3</span>
+          <div class="layer-info">
+            <div class="layer-name">Objetivos e sonhos</div>
+            <div class="layer-sub">Para onde você está indo, de verdade · 5 perguntas</div>
+          </div>
+          <span class="layer-icon">▼</span>
+        </button>
+        <div class="layer-body">
+          <div class="question-item"><span class="q-index">11</span><span class="q-text">Se daqui a 3 anos você olhasse para trás e dissesse "foi exatamente isso", o que teria acontecido?</span></div>
+          <div class="question-item"><span class="q-index">12</span><span class="q-text">Qual é o projeto que você adia há mais tempo — e por quê?</span></div>
+          <div class="question-item"><span class="q-index">13</span><span class="q-text">Qual é a versão de você mesmo que ainda te assusta um pouco imaginar?</span></div>
+          <div class="question-item"><span class="q-index">14</span><span class="q-text">O que você quer construir que ainda não existe no mundo?</span></div>
+          <div class="question-item"><span class="q-index">15</span><span class="q-text">Qual é a coisa que só você pode fazer — que ninguém faz exatamente do jeito que você faz?</span></div>
+        </div>
+      </div>
+
+      <div class="layer-block" id="layer-4">
+        <button class="layer-toggle" onclick="toggle(4)">
+          <span class="layer-num">4</span>
+          <div class="layer-info">
+            <div class="layer-name">Dinheiro e liberdade</div>
+            <div class="layer-sub">Não só quanto, mas o que representa · 5 perguntas</div>
+          </div>
+          <span class="layer-icon">▼</span>
+        </button>
+        <div class="layer-body">
+          <div class="question-item"><span class="q-index">16</span><span class="q-text">Qual número mensal te daria a sensação de liberdade real — não conforto, mas liberdade?</span></div>
+          <div class="question-item"><span class="q-index">17</span><span class="q-text">O que você compraria ou faria primeiro com independência financeira completa?</span></div>
+          <div class="question-item"><span class="q-index">18</span><span class="q-text">Qual é seu maior bloqueio atual com geração de renda fora do emprego principal?</span></div>
+          <div class="question-item"><span class="q-index">19</span><span class="q-text">Você consegue receber dinheiro com facilidade ou ainda tem resistência interna em cobrar e vender?</span></div>
+          <div class="question-item"><span class="q-index">20</span><span class="q-text">Como é sua relação com risco financeiro — calculado, evitado, ou você ainda está descobrindo?</span></div>
+        </div>
+      </div>
+
+      <div class="layer-block" id="layer-5">
+        <button class="layer-toggle" onclick="toggle(5)">
+          <span class="layer-num">5</span>
+          <div class="layer-info">
+            <div class="layer-name">Motor interno</div>
+            <div class="layer-sub">O que te move de verdade, não o que soa bem · 5 perguntas</div>
+          </div>
+          <span class="layer-icon">▼</span>
+        </button>
+        <div class="layer-body">
+          <div class="question-item"><span class="q-index">21</span><span class="q-text">O que te faz levantar da cama nos dias difíceis — não a versão bonita, a versão real?</span></div>
+          <div class="question-item"><span class="q-index">22</span><span class="q-text">Quais são seus 3 valores que você nunca negocia — e já violou algum? Como foi?</span></div>
+          <div class="question-item"><span class="q-index">23</span><span class="q-text">O que te gera raiva produtiva — o tipo que te faz agir?</span></div>
+          <div class="question-item"><span class="q-index">24</span><span class="q-text">Qual é o medo que você já sabe que tem mas ainda não enfrenta diretamente?</span></div>
+          <div class="question-item"><span class="q-index">25</span><span class="q-text">O que você defenderia em público mesmo perdendo aprovação?</span></div>
+        </div>
+      </div>
+
+      <div class="layer-block" id="layer-6">
+        <button class="layer-toggle" onclick="toggle(6)">
+          <span class="layer-num">6</span>
+          <div class="layer-info">
+            <div class="layer-name">Corpo, espiritualidade e epistemologia</div>
+            <div class="layer-sub">Onde sua singularidade mais profunda mora · 5 perguntas</div>
+          </div>
+          <span class="layer-icon">▼</span>
+        </button>
+        <div class="layer-body">
+          <div class="question-item"><span class="q-index">26</span><span class="q-text">Como seu corpo te avisa que você está fora do alinhamento — antes da mente perceber?</span></div>
+          <div class="question-item"><span class="q-index">27</span><span class="q-text">Qual prática (corporal, espiritual, meditativa) mais mudou sua percepção de realidade?</span></div>
+          <div class="question-item"><span class="q-index">28</span><span class="q-text">Você tem uma teoria própria sobre o que é consciência? Qual é ela?</span></div>
+          <div class="question-item"><span class="q-index">29</span><span class="q-text">Existe uma experiência transformadora que mudou como você processa informação ou toma decisões? Qual foi?</span></div>
+          <div class="question-item"><span class="q-index">30</span><span class="q-text">Qual é a coisa que você sabe no corpo que ainda não conseguiu traduzir em linguagem?</span></div>
+        </div>
+      </div>
+
+      <div class="layer-block" id="layer-7">
+        <button class="layer-toggle" onclick="toggle(7)">
+          <span class="layer-num">7</span>
+          <div class="layer-info">
+            <div class="layer-name">Relações e contexto sistêmico</div>
+            <div class="layer-sub">O campo que te sustenta ou drena · 5 perguntas</div>
+          </div>
+          <span class="layer-icon">▼</span>
+        </button>
+        <div class="layer-body">
+          <div class="question-item"><span class="q-index">31</span><span class="q-text">Quem são as 3 pessoas que mais impactam sua energia — positiva e negativamente?</span></div>
+          <div class="question-item"><span class="q-index">32</span><span class="q-text">Como você quer ser lembrado pelas pessoas mais próximas daqui a 10 anos?</span></div>
+          <div class="question-item"><span class="q-index">33</span><span class="q-text">Qual é o legado que você quer deixar na sua área de atuação principal?</span></div>
+          <div class="question-item"><span class="q-index">34</span><span class="q-text">O que você precisaria que outras pessoas entendessem sobre você sem precisar explicar?</span></div>
+          <div class="question-item"><span class="q-index">35</span><span class="q-text">Onde você ainda está se diminuindo para não assustar quem está perto?</span></div>
+        </div>
+      </div>
+
+      <div class="layer-block" id="layer-8">
+        <button class="layer-toggle" onclick="toggle(8)">
+          <span class="layer-num">8</span>
+          <div class="layer-info">
+            <div class="layer-name">Interface com a IA</div>
+            <div class="layer-sub">Para o sistema te servir de verdade · 5 perguntas</div>
+          </div>
+          <span class="layer-icon">▼</span>
+        </button>
+        <div class="layer-body">
+          <div class="question-item"><span class="q-index">36</span><span class="q-text">Quais tarefas você quer nunca mais ter que fazer manualmente?</span></div>
+          <div class="question-item"><span class="q-index">37</span><span class="q-text">Em que momento da sua semana você mais precisa de suporte cognitivo externo?</span></div>
+          <div class="question-item"><span class="q-index">38</span><span class="q-text">Como você prefere receber feedback duro — direto, com contexto, com alternativas?</span></div>
+          <div class="question-item"><span class="q-index">39</span><span class="q-text">O que um sistema de IA ideal faria proativamente por você, sem você pedir?</span></div>
+          <div class="question-item"><span class="q-index">40</span><span class="q-text">Qual é a resposta que você mais odeia receber de uma IA? O que te tira do sério?</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOW TO USE -->
+  <section class="howto">
+    <p class="section-label">// como usar</p>
+    <div class="howto-steps">
+      <div class="howto-step">
+        <span class="step-num">1</span>
+        <span class="step-text"><strong>Responda as perguntas</strong> no seu ritmo — pode ser por escrito, em áudio, ou em fragmentos ao longo de várias sessões. Sem ordem obrigatória.</span>
+      </div>
+      <div class="howto-step">
+        <span class="step-num">2</span>
+        <span class="step-text"><strong>Peça pra IA consolidar.</strong> Cole suas respostas e diga: "Com isso, gere meu Self.md estruturado". A IA organiza tudo nas seções certas.</span>
+      </div>
+      <div class="howto-step">
+        <span class="step-num">3</span>
+        <span class="step-text"><strong>Salve o arquivo</strong> como <code>Self.md</code> e cole no início de qualquer conversa importante. A IA vai te servir com contexto real desde a primeira linha.</span>
+      </div>
+      <div class="howto-step">
+        <span class="step-num">4</span>
+        <span class="step-text"><strong>Versione quando mudar.</strong> O <code>## Living Changelog</code> registra evoluções — "antes eu achava X, agora Y". É um artefato vivo, não um formulário morto.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <span class="footer-brand">Self.md</span>
+    <span class="footer-note">design system pessoal · v1.0.0</span>
+  </footer>
+
+</div>
+
+<script>
+  function toggle(n) {
+    const block = document.getElementById('layer-' + n);
+    block.classList.toggle('open');
+  }
+
+  let allOpen = false;
+  document.getElementById('toggleAll').addEventListener('click', function() {
+    allOpen = !allOpen;
+    document.querySelectorAll('.layer-block').forEach(b => {
+      b.classList.toggle('open', allOpen);
+    });
+    this.textContent = allOpen ? 'recolher todas' : 'expandir todas';
+  });
+
+  window.addEventListener('scroll', function() {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById('progress').style.width = progress + '%';
+  });
+</script>
+</body>
+</html>

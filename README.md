@@ -83,6 +83,12 @@ Skills focadas em criação de conteúdo, pesquisa e produção para redes socia
 | **analise-anuncios** | Framework de 3 dimensões (copy/criativo/estratégia) + relatório de inteligência competitiva |
 | **pesquisa-contexto** | Pesquisa em 5 camadas com critérios de validação + fontes BR e internacionais |
 
+### 🧠 Autoconhecimento e Contexto para IA
+
+| Skill | O que faz |
+|-------|-----------|
+| **self-md** | Constrói seu Self.md — um design system pessoal com 8 camadas e 40 perguntas profundas que gera um arquivo de contexto rico para qualquer IA te entender de verdade |
+
 ---
 
 ## Estrutura do Repositório
